@@ -17,6 +17,15 @@
     window.fbq("init", C.metaPixelId); window.fbq("track", "PageView");
     var of = $("#oferta"); if (of && "IntersectionObserver" in window) { var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { track("ViewContent"); io.disconnect(); } }, { threshold: .3 }); io.observe(of); }
   }
+  // atribución: pasa utm_* y fbclid al checkout de Hotmart (src = utm_content para identificar el anuncio)
+  (function () {
+    if (!C.checkoutUrl) return;
+    var q = new URLSearchParams(window.location.search), out = new URLSearchParams();
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function (k) { if (q.get(k)) out.set(k, q.get(k)); });
+    if (q.get("utm_content")) out.set("src", q.get("utm_content"));
+    var extra = out.toString();
+    if (extra) { C.checkoutUrl = C.checkoutUrl + (C.checkoutUrl.indexOf("?") > -1 ? "&" : "?") + extra; $$("[data-cta]").forEach(function (a) { a.href = C.checkoutUrl; }); }
+  })();
   // botones de compra: la oferta y el cierre van al checkout; los intermedios llevan a la oferta
   var direct = { oferta: 1, cierre: 1, "barra-fija": 1 };
   $$("[data-cta]").forEach(function (a) {
