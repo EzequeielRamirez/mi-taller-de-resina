@@ -4,7 +4,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function seguro(fn) { try { fn(); } catch (e) { /* nunca romper la página */ } }
 
-  seguro(function () { $$("[data-precio]").forEach(function (e) { e.textContent = C.precio || "USD 17"; }); });
+  seguro(function () { $$("[data-precio]").forEach(function (e) { e.textContent = C.precio || "$299 MXN"; }); });
   seguro(function () { var yr = $("#yr"); if (yr) yr.textContent = new Date().getFullYear(); });
 
   // Precio en pesos: solo si PRECIO_MXN tiene valor
@@ -37,7 +37,7 @@
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", PIXEL_ID);
     window.fbq("track", "PageView");
-    window.fbq("track", "ViewContent", { value: 17, currency: "USD", content_name: "Resina Epoxi para Principiantes" });
+    window.fbq("track", "ViewContent", { value: 299, currency: "MXN", content_name: "Resina Epoxi para Principiantes" });
   });
 
   // ---------- Enlace al checkout con parámetros de campaña
