@@ -63,3 +63,15 @@ a:focus-visible,summary:focus-visible,.btn:focus-visible{outline:3px solid var(-
 @media(max-width:359px){.bono{grid-template-columns:1fr}.bono-img{max-width:230px}}
 @media(max-width:380px){.btn.big{padding:14px 18px;font-size:15px}.bt small{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* v2: ajustes puntuales */
+.puntos .pt{display:block;font-family:var(--t);font-weight:600;font-size:17px;margin:0 0 4px}
+.cons-h{font-size:17px;margin:26px 0 10px}.cons li{font-size:16px}
+.gar{margin:10px 0 0;font-size:14px;color:#E6D9EE}.mxn{margin:0 0 10px;font-size:14px;color:#E6D9EE}
+.quien{background:var(--crema)}.quien-g{display:grid;gap:18px;margin:14px 0 18px}
+.ph{border:2px dashed var(--lav);border-radius:14px;background:var(--lav-s);color:var(--cir-s);padding:28px 18px;text-align:center;font-size:15px;min-height:140px;display:flex;align-items:center;justify-content:center}
+.ph-llavero{min-height:200px}
+@media(min-width:760px){.quien-g{grid-template-columns:220px 1fr;align-items:start}}
+.fl a{text-decoration:underline}
+
+.qlogo img{width:100%;max-width:320px;height:auto;border-radius:12px}.qtxt p{margin:0 0 10px}.lema{color:var(--ciruela)}.qcaps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}.qcaps figure{margin:0}.qcaps img{width:100%;height:auto;border-radius:10px}.qcaps figcaption{font-size:12px;margin-top:4px;text-align:center}@media(max-width:560px){.qcaps{grid-template-columns:1fr}}.gar a{color:inherit;text-decoration:underline}
