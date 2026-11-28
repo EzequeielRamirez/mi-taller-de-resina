@@ -25,13 +25,14 @@
   function aviso(t) { if (!toast) return; toast.textContent = t; toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove("on"); }, 3500); }
 
   // ---------- Meta Pixel
-  // PageView y ViewContent al cargar. InitiateCheckout y Purchase NO se disparan desde esta landing:
-  // los gestiona la integración de Hotmart (Herramientas > Píxel de seguimiento). Así no se duplican eventos.
+  // PageView y ViewContent se disparan en el <head> (más temprano). Hotmart solo envía Purchase (ventas realizadas),
+  // así que InitiateCheckout aquí mide el CLIC en comprar y no se duplica con Hotmart.
   var PIXEL_ID = C.PIXEL_ID || C.metaPixelId || "";
   function track(ev, params, custom) {
     try { if (window.fbq) { custom ? window.fbq("trackCustom", ev, params || {}) : window.fbq("track", ev, params || {}); } } catch (e) {}
   }
   seguro(function () {
+    if (window.__px) return; // el píxel ya se cargó en el <head>
     if (!PIXEL_ID || /COMPLETAR/i.test(PIXEL_ID)) return;
     !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
     window.fbq("init", PIXEL_ID);
@@ -57,7 +58,7 @@
   // ---------- Clic en comprar: evento personalizado ClickComprar { lugar }
   $$("a[data-cta]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
-      seguro(function () { track("ClickComprar", { lugar: a.getAttribute("data-where") || "" }, true); });
+      seguro(function () { track("ClickComprar", { lugar: a.getAttribute("data-where") || "" }, true); track("InitiateCheckout", {}, false); });
       if (!checkout) { ev.preventDefault(); aviso("Falta configurar el enlace de compra (checkoutUrl en config.js)."); }
       /* si hay checkout, el enlace navega solo (href ya es el checkout) */
     });
